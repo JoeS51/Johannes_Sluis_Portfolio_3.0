@@ -421,6 +421,24 @@ html[data-ink-theme="dark"]:has(.ink) body {
   display: none;
 }
 
+.ink-ssh-command {
+  margin-top: 8px;
+  font-size: 16px;
+}
+
+.ink-ssh-command .ink-copy-email {
+  min-height: 44px;
+}
+
+.ink-ssh-command code,
+.ink-ssh-prompt {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+}
+
+.ink-ssh-prompt {
+  color: var(--ink-muted);
+}
+
 @media (max-width: 480px) {
   .ink-specs {
     font-size: 15px;
@@ -443,7 +461,7 @@ html[data-ink-theme="dark"]:has(.ink) body {
 
 .ink-specs a:active,
 .ink-specs a:focus-visible,
-.ink-posts li:active .ink-post-title:not(.ink-post-underline),
+.ink-post-title:not(.ink-post-underline):active,
 .ink-post-title:not(.ink-post-underline):focus-visible,
 .ink-article-nav a:active b,
 .ink-article-nav a:focus-visible b {
@@ -454,7 +472,7 @@ html[data-ink-theme="dark"]:has(.ink) body {
 
 @media (hover: hover) {
   .ink-specs a:hover,
-  .ink-posts li:hover .ink-post-title:not(.ink-post-underline),
+  .ink-post-title:not(.ink-post-underline):hover,
   .ink-article-nav a:hover b {
     background-size: 100% 100%;
     color: var(--ink-bg);
@@ -499,12 +517,12 @@ html[data-ink-theme="dark"]:has(.ink) body {
 }
 
 @media (hover: hover) {
-  .ink-posts li:hover .ink-post-underline {
+  .ink-post-underline:hover {
     opacity: 0.65;
   }
 }
 
-.ink-posts li:active .ink-post-underline {
+.ink-post-underline:active {
   opacity: 0.65;
 }
 
@@ -544,6 +562,15 @@ html[data-ink-theme="dark"]:has(.ink) body {
   position: absolute;
   inset: 0;
   content: "";
+}
+
+/* Project links only cover their names, leaving descriptions and copy buttons independent. */
+.ink-projects .ink-post-title::before {
+  content: none;
+}
+
+.ink-projects .ink-post-title::after {
+  content: none;
 }
 
 .ink-post-title,

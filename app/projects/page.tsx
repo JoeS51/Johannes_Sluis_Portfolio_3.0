@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { CopySshCommand } from "../copy-ssh-command";
 import { InkTitle } from "../ink-specs";
 
 const description = "Side projects and open source contributions by Joe Sluis.";
@@ -10,7 +12,7 @@ export const metadata: Metadata = {
   openGraph: { title: "Projects", description, url: "/projects" },
 };
 
-type Project = { name: string; description: string; href?: string };
+type Project = { name: string; description: string; href?: string; ssh?: boolean };
 
 const projects: Project[] = [
   {
@@ -27,6 +29,12 @@ const projects: Project[] = [
     name: "React-lite",
     description: "Built a lightweight React from scratch",
     href: "https://github.com/JoeS51/React-lite",
+  },
+  {
+    name: "SSH Portfolio",
+    description: "An interactive portfolio you explore from your terminal",
+    href: "/blog/ssh-portfolio-guide",
+    ssh: true,
   },
   {
     name: "Electrocuting myself when I bite my nails",
@@ -56,7 +64,7 @@ function number(index: number, total: number) {
 
 export default function Page() {
   return (
-    <div className="ink-sheet">
+    <div className="ink-sheet ink-projects">
       <InkTitle ja="プロジェクト" title="Projects" />
       <ol className="ink-posts">
         {projects.map((project, index) => (
@@ -64,9 +72,12 @@ export default function Page() {
             <span className="ink-post-number">{number(index, projects.length)}</span>
             <div>
               {project.href
-                ? <a className="ink-post-title" href={project.href} target="_blank" rel="noopener noreferrer">{project.name}</a>
+                ? project.href.startsWith("/")
+                  ? <Link className="ink-post-title ink-post-underline" href={project.href}>{project.name}</Link>
+                  : <a className="ink-post-title ink-post-underline" href={project.href} target="_blank" rel="noopener noreferrer">{project.name}</a>
                 : <h2 className="ink-project-name">{project.name}</h2>}
               <p className="ink-post-description">{project.description}</p>
+              {project.ssh && <CopySshCommand />}
             </div>
           </li>
         ))}
@@ -79,7 +90,7 @@ export default function Page() {
             {/* Decorative: the repo name is spelled out in the meta line. */}
             <img className="ink-pr-logo" src={logos[pr.repo]} alt="" width={24} height={24} />
             <div>
-              <a className="ink-post-title" href={`https://github.com/${pr.repo}/pull/${pr.number}`} target="_blank" rel="noopener noreferrer">{pr.title}</a>
+              <a className="ink-post-title ink-post-underline" href={`https://github.com/${pr.repo}/pull/${pr.number}`} target="_blank" rel="noopener noreferrer">{pr.title}</a>
               <p className="ink-post-meta">
                 {pr.repo} #{pr.number}
               </p>
