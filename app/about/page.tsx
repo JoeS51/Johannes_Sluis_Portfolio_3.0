@@ -60,8 +60,9 @@ export default function Page() {
         Reach out for anything. Cheers!
       </p>
       <InkSpecs specs={specs} />
-      <figure className="ink-ascii" role="img" aria-label="ASCII art of the PostgreSQL elephant">
-        <pre aria-hidden="true">{asciiArt}</pre>
+      <figure className="ink-ascii">
+        <pre role="img" aria-label="ASCII art of Slonik, the PostgreSQL elephant">{asciiArt}</pre>
+        <figcaption><b>Fig. 1</b> Slonik, the Postgres elephant</figcaption>
       </figure>
     </div>
   );
