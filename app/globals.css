@@ -264,12 +264,18 @@ html[data-ink-theme="dark"]:has(.ink) body {
   }
 }
 
+/* Pages start at the top so headings don't jump between short and long pages on tall screens.
+   Only the home card is centered in the window. */
 .ink-main {
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
   min-height: calc(100svh - 60px);
   padding: 40px 24px 64px;
+}
+
+.ink-main:has(.ink-sheet-home) {
+  justify-content: center;
 }
 
 /* Spec sheet */
