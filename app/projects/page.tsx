@@ -73,8 +73,8 @@ export default function Page() {
             <div>
               {project.href
                 ? project.href.startsWith("/")
-                  ? <Link className="ink-post-title ink-post-underline" href={project.href}>{project.name}</Link>
-                  : <a className="ink-post-title ink-post-underline" href={project.href} target="_blank" rel="noopener noreferrer">{project.name}</a>
+                  ? <Link className="ink-post-title" href={project.href}>{project.name}</Link>
+                  : <a className="ink-post-title" href={project.href} target="_blank" rel="noopener noreferrer">{project.name}</a>
                 : <h2 className="ink-project-name">{project.name}</h2>}
               <p className="ink-post-description">{project.description}</p>
               {project.ssh && <CopySshCommand />}
@@ -90,7 +90,7 @@ export default function Page() {
             {/* Decorative: the repo name is spelled out in the meta line. */}
             <img className="ink-pr-logo" src={logos[pr.repo]} alt="" width={24} height={24} />
             <div>
-              <a className="ink-post-title ink-post-underline" href={`https://github.com/${pr.repo}/pull/${pr.number}`} target="_blank" rel="noopener noreferrer">{pr.title}</a>
+              <a className="ink-post-title" href={`https://github.com/${pr.repo}/pull/${pr.number}`} target="_blank" rel="noopener noreferrer">{pr.title}</a>
               <p className="ink-post-meta">
                 {pr.repo} #{pr.number}
               </p>

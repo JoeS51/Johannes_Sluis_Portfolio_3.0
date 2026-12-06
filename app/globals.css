@@ -451,41 +451,36 @@ html[data-ink-theme="dark"]:has(.ink) body {
   }
 }
 
-/* Links fill with ink from the left on hover, the text flipping to paper.
-   Touch screens can't hover (a tap leaves :hover stuck on), so there the ink stamps in while pressed. */
+/* Links fade slightly on hover, or while pressed on touch screens (a tap leaves :hover stuck on). */
 .ink-specs a,
-.ink-post-title:not(.ink-post-underline),
+.ink-post-title,
 .ink-article-nav b {
-  margin: 0 -3px;
-  padding: 0 3px;
-  background: linear-gradient(var(--ink-fg), var(--ink-fg)) no-repeat 0 0 / 0% 100%;
   text-decoration: none;
-  transition: background-size 0.28s cubic-bezier(0.6, 0, 0.2, 1), color 0.28s cubic-bezier(0.6, 0, 0.2, 1);
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
+  transition: opacity 200ms ease;
+}
+
+.ink-specs a:focus-visible,
+.ink-post-title:focus-visible,
+.ink-article-nav a:focus-visible b {
+  outline: 1px solid var(--ink-line);
+  outline-offset: 4px;
 }
 
 .ink-specs a:active,
-.ink-specs a:focus-visible,
-.ink-post-title:not(.ink-post-underline):active,
-.ink-post-title:not(.ink-post-underline):focus-visible,
-.ink-article-nav a:active b,
-.ink-article-nav a:focus-visible b {
-  background-size: 100% 100%;
-  color: var(--ink-bg);
-  outline: none;
+.ink-post-title:active,
+.ink-article-nav a:active b {
+  opacity: 0.65;
 }
 
 @media (hover: hover) {
   .ink-specs a:hover,
-  .ink-post-title:not(.ink-post-underline):hover,
+  .ink-post-title:hover,
   .ink-article-nav a:hover b {
-    background-size: 100% 100%;
-    color: var(--ink-bg);
+    opacity: 0.65;
   }
 }
 
-@media (hover: none), (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) {
   .ink-specs a,
   .ink-post-title,
   .ink-article-nav b {
@@ -511,45 +506,7 @@ html[data-ink-theme="dark"]:has(.ink) body {
   font: min(9px, 2.5vw)/1.05 ui-monospace, Menlo, Consolas, monospace;
 }
 
-/* Labelled like a diagram on a spec sheet. */
-.ink-ascii figcaption {
-  margin-top: 14px;
-  color: var(--ink-muted);
-  font-size: 13px;
-}
-
-.ink-ascii figcaption b {
-  margin-right: 8px;
-  color: var(--ink-fg);
-}
-
 /* Writing list */
-
-.ink-post-underline {
-  text-decoration: none;
-  transition: opacity 200ms ease;
-}
-
-.ink-post-underline:focus-visible {
-  outline: 1px solid var(--ink-line);
-  outline-offset: 4px;
-}
-
-@media (hover: hover) {
-  .ink-post-underline:hover {
-    opacity: 0.65;
-  }
-}
-
-.ink-post-underline:active {
-  opacity: 0.65;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ink-post-underline {
-    transition: none;
-  }
-}
 
 .ink-posts {
   margin: 0;

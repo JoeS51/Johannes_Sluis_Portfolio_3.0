@@ -8,4 +8,5 @@ export const links = {
   linkedin: "https://www.linkedin.com/in/joesluis/",
   cal: "https://cal.com/joe-sluis-3snodn/15min",
   horizondb: "https://azure.microsoft.com/products/horizondb",
+  library: "https://library.joesluis.dev",
 };

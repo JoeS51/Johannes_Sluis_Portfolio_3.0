@@ -44,9 +44,9 @@ const asciiArt = String.raw`
 
 const specs: Spec[] = [
   { label: "Name", ja: "名前", value: "Johannes Kazuki Sluis" },
-  { label: "Team", ja: "所属", value: "Azure HorizonDB engine team" },
   { label: "Interests", ja: "興味", value: "Systems programming, databases, soccer" },
   { label: "Languages", ja: "言語", value: "Rust, C, Japanese" },
+  { label: "Reading", ja: "読書", value: <a href={links.library} target="_blank" rel="noopener noreferrer">Articles I've read and liked</a> },
   { label: "Meet", ja: "面談", value: <a href={links.cal} target="_blank" rel="noopener noreferrer">Book a 15 min call</a> },
   { label: "LinkedIn", ja: "苦手", value: <a href={links.linkedin} target="_blank" rel="noopener noreferrer">joesluis</a> },
 ];
@@ -61,10 +61,9 @@ export default function Page() {
         Reach out for anything. Cheers!
       </p>
       <InkSpecs specs={specs} />
-      <figure className="ink-ascii">
+      {/* <figure className="ink-ascii">
         <pre role="img" aria-label="ASCII art of Slonik, the PostgreSQL elephant">{asciiArt}</pre>
-        <figcaption><b>Fig. 1</b> Slonik, the Postgres elephant</figcaption>
-      </figure>
+      </figure> */}
     </div>
   );
 }

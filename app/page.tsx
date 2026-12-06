@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 };
 
 const specs: Spec[] = [
-  { label: "Role", ja: "職業", value: "Software engineer" },
+  { label: "Role", ja: "職業", value: "Software engineer at Microsoft" },
   { label: "Focus", ja: "専門", value: "Databases & systems" },
   { label: "Email", ja: "連絡", value: <CopyEmail email={links.email} /> },
   { label: "GitHub", ja: "愛用", value: <a href={links.github} target="_blank" rel="noopener noreferrer">JoeS51</a> },
