@@ -13,7 +13,7 @@ const post = {
 Database replication seems fairly simple. The basic idea is to copy data from one database server to another, typically for fault tolerance and read scalability. 
 But there's a lot to consider: sync vs async replication, logical vs physical replication, single-leader vs multi-leader, replication lag, failovers, fencing, and more.
 
-I ran into a lot of these questions even while building the simplest possible [Postgres failover controller in Rust](https://github.com/JoeS51/rust-systems-examples/tree/main/crates/pg-failover), which inevitably nerd-sniped me...
+I ran into a lot of these questions even while building the simplest possible [Postgres failover controller in Rust](https://github.com/JoeS51/rust-systems-examples/tree/main/crates/pg-failover), which inevitably nerd sniped me...
 
 ![Nerd sniping comic with a database replication question on the sign](/images/nerd-sniping-replication.png)
 
