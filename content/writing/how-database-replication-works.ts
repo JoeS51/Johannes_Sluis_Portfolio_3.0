@@ -21,7 +21,7 @@ The basic idea behind database replication is to copy data from one database ser
 
 ### What does the primary send to its replicas?
 
-In database replication, the primary obviously needs to communicate with the replicas to keep them updated. Since the primary and replicas are usually on different
+In database replication, the primary needs a way to communicate with the replicas to keep them updated. Since the primary and replicas are usually on different
  servers entirely, this communications happens over the network. In Postgres, the primary listens on port \`5432\` by default and the replicas will create their own 
 TCP connection to that port to establish communication. Once a replica connects to this port, what does the primary send?
 
