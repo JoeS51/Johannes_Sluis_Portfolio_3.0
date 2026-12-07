@@ -18,17 +18,14 @@ export default function Page() {
   return (
     <div className="ink-sheet">
       <InkTitle ja="ライティング" title="Writing" />
-      <ol className="ink-posts">
-        {posts.map((post, index) => (
+      <ol className="ink-posts ink-articles">
+        {posts.map((post) => (
           <li key={post.slug}>
-            <span className="ink-post-number">{String(posts.length - index).padStart(2, "0")}</span>
-            <div>
-              <Link className="ink-post-title" href={`/blog/${post.slug}`}>{post.frontmatter.title}</Link>
-              <p className="ink-post-meta" lang="ja">
-                <time dateTime={post.frontmatter.date}>{formatEnglishDate(post.frontmatter.date)}</time>・{post.frontmatter.readingTime} min read
-              </p>
-              <p className="ink-post-description">{post.frontmatter.description}</p>
-            </div>
+            <p className="ink-post-meta" lang="ja">
+              <time dateTime={post.frontmatter.date}>{formatEnglishDate(post.frontmatter.date)}</time>・{post.frontmatter.readingTime} min read
+            </p>
+            <Link className="ink-post-title" href={`/blog/${post.slug}`}>{post.frontmatter.title}</Link>
+            {post.frontmatter.subtitle && <p className="ink-articles-subtitle">{post.frontmatter.subtitle}</p>}
           </li>
         ))}
       </ol>

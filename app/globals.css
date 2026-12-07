@@ -527,6 +527,32 @@ html[data-ink-theme="dark"]:has(.ink) body {
   border-bottom: 0;
 }
 
+/* Writing rows echo the article header: date and reading time over a large title. */
+.ink-articles li {
+  display: block;
+  padding-bottom: 32px;
+  margin-bottom: 32px;
+}
+
+.ink-articles .ink-post-meta {
+  margin: 0 0 8px;
+}
+
+.ink-articles .ink-post-title {
+  display: block;
+  font-size: 26px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.ink-articles-subtitle {
+  margin: 6px 0 0;
+  color: var(--ink-muted);
+  font-size: 17px;
+  line-height: 1.4;
+}
+
 .ink-post-number {
   font-size: 17px;
   font-weight: 700;
