@@ -55,6 +55,12 @@ const components: Components = {
       {/* Article images can be animated or SVG, so retain their native formats. */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={src} alt={alt ?? ""} loading="lazy" />
+      {/* xkcd is CC BY-NC 2.5: credit the original, link the license, and say it was adapted. */}
+      {src === "/images/nerd-sniping-replication.png" && (
+        <figcaption>
+          Adapted from <a href="https://xkcd.com/356/" target="_blank" rel="noreferrer">xkcd: Nerd Sniping</a> by Randall Munroe (<a href="https://creativecommons.org/licenses/by-nc/2.5/" target="_blank" rel="noreferrer">CC BY-NC 2.5</a>)
+        </figcaption>
+      )}
       {alt && src !== "/images/nerd-sniping.png" && src !== "/images/nerd-sniping-replication.png" && <figcaption>{alt}</figcaption>}
     </figure>
   ),

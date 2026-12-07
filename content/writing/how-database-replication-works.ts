@@ -10,14 +10,14 @@ const post = {
     cover: null,
   },
   content: `
-Database replication seems fairly simple. The basic idea is to copy data from one database server to another, typically for fault tolerance and read scalability. 
-But there's a lot to consider: sync vs async replication, logical vs physical replication, single-leader vs multi-leader, replication lag, failovers, fencing, and more.
+Database replication is simple. You just need to consider synchronous vs  asynchronous replication, logical vs physical replication, single-leader vs multi-leader vs leaderless, replication lag, WAL retention, split-brain, failovers, fencing...
 
-I ran into a lot of these questions even while building the simplest possible [Postgres failover controller in Rust](https://github.com/JoeS51/rust-systems-examples/tree/main/crates/pg-failover), which inevitably nerd sniped me...
+Ok, the concept is simple, but there is a lot of terminology being thrown around that makes it seem scary.
+To demystify some of it, I built the simplest possible [Postgres failover controller in Rust](https://github.com/JoeS51/rust-systems-examples/tree/main/crates/pg-failover), which inevitably nerd sniped me:
 
 ![Nerd sniping comic with a database replication question on the sign](/images/nerd-sniping-replication.png)
 
-There are many flavors of database replication, so I won't be able to cover all the details, but my goal is to teach you how database replication actually works, so the tradeoffs become clear!
+The basic idea behind database replication is to copy data from one database server to another, typically for fault tolerance and read scalability. There are many flavors of database replication, so I won't be able to cover all the details, but my goal is to teach you how database replication actually works, so the tradeoffs become clear!
 
 ### What does the primary send to its replicas?
 
