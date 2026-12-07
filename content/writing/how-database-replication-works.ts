@@ -13,7 +13,7 @@ const post = {
 Database replication is simple. You just need to consider synchronous vs  asynchronous replication, logical vs physical replication, single-leader vs multi-leader vs leaderless, replication lag, WAL retention, split-brain, failovers, fencing...
 
 Ok, the concept is simple, but there is a lot of terminology being thrown around that makes it seem scary.
-To demystify some of it, I built the simplest possible [Postgres failover controller in Rust](https://github.com/JoeS51/rust-systems-examples/tree/main/crates/pg-failover), which inevitably nerd sniped me:
+To make sense of it all, I built the simplest possible [Postgres failover controller in Rust](https://github.com/JoeS51/rust-systems-examples/tree/main/crates/pg-failover), which inevitably nerd sniped me:
 
 ![Nerd sniping comic with a database replication question on the sign](/images/nerd-sniping-replication.png)
 
