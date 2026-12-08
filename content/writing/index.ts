@@ -4,9 +4,11 @@ import howDatabaseReplicationWorks from "./how-database-replication-works";
 import mvccInPostgres from "./mvcc-in-postgres";
 import sshPortfolioGuide from "./ssh-portfolio-guide";
 import whatIsAmazonAurora from "./what-is-amazon-aurora";
+import whatIsTheBufferPool from "./what-is-the-buffer-pool";
 import type { WritingPost } from "./types";
 
 const posts: WritingPost[] = [
+  whatIsTheBufferPool,
   howDatabaseReplicationWorks,
   whatIsAmazonAurora,
   mvccInPostgres,
