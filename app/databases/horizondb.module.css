@@ -1,0 +1,197 @@
+.figure {
+  margin: 0;
+  padding: 0 0 20px;
+  border-block: 1px solid var(--ink-hairline);
+  color: var(--ink-text);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin: 16px 0 24px;
+  color: var(--ink-muted);
+  font-size: 12px;
+}
+
+.toolbar button {
+  padding: 5px 12px;
+  border: 1px solid var(--ink-hairline);
+  background: var(--ink-bg);
+  color: var(--ink-fg);
+  font: inherit;
+  cursor: pointer;
+}
+
+.toolbar button:focus-visible {
+  outline: 2px solid var(--ink-fg);
+  outline-offset: 3px;
+}
+
+.trunk {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.node {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  width: 180px;
+  min-height: 92px;
+  padding: 12px;
+  border: 1px solid var(--ink-hairline);
+  background: var(--ink-bg);
+  text-align: center;
+}
+
+.node[data-active="true"] {
+  border-color: var(--ink-fg);
+  background: var(--ink-surface);
+}
+
+.node strong {
+  color: var(--ink-fg);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.node code,
+.eyebrow {
+  font: 10px/1.5 ui-monospace, Menlo, Consolas, monospace;
+}
+
+.eyebrow {
+  color: var(--ink-muted);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.connection {
+  position: relative;
+  height: 42px;
+  width: 1px;
+  background: var(--ink-hairline);
+}
+
+.connection::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: -3px;
+  width: 6px;
+  height: 6px;
+  border-bottom: 1px solid var(--ink-muted);
+  border-right: 1px solid var(--ink-muted);
+  transform: rotate(45deg);
+}
+
+.connection[data-reverse="true"]::after {
+  top: 0;
+  bottom: auto;
+  transform: rotate(225deg);
+}
+
+.connection > span {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  white-space: nowrap;
+  color: var(--ink-muted);
+  font: 10px/1.5 ui-monospace, Menlo, Consolas, monospace;
+}
+
+.connection i {
+  position: absolute;
+  left: -3px;
+  width: 7px;
+  height: 7px;
+  background: var(--ink-fg);
+}
+
+.branch {
+  position: relative;
+  width: min(100%, 480px);
+  margin: 0 auto;
+}
+
+.branch > span {
+  position: absolute;
+  top: 5px;
+  right: 0;
+  max-width: calc(50% - 12px);
+  text-align: right;
+  color: var(--ink-muted);
+  font: 10px/1.5 ui-monospace, Menlo, Consolas, monospace;
+}
+
+.branch svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.wire {
+  fill: none;
+  stroke: var(--ink-muted);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.packet {
+  fill: var(--ink-fg);
+}
+
+.destinations {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  width: min(100%, 480px);
+  margin: 0 auto;
+}
+
+.destinations .node {
+  width: 100%;
+  min-height: 130px;
+  padding: 10px 6px;
+  overflow-wrap: anywhere;
+}
+
+.caption {
+  margin-top: 28px;
+  min-height: 106px;
+}
+
+.caption p {
+  margin: 6px 0 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.progress {
+  display: flex;
+  gap: 4px;
+}
+
+.progress span {
+  flex: 1;
+  height: 2px;
+  background: var(--ink-hairline);
+}
+
+.progress span[data-active="true"] {
+  background: var(--ink-muted);
+}
+
+.note,
+.source {
+  color: var(--ink-muted);
+  font-size: 12px;
+  line-height: 1.7;
+}

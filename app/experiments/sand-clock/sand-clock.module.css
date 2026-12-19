@@ -1,0 +1,95 @@
+.clock {
+  color: var(--ink-fg);
+  text-align: center;
+}
+
+.glass {
+  display: block;
+  width: min(100%, 400px);
+  height: auto;
+  margin: 0 auto;
+}
+
+:global(html[data-ink-theme="dark"]) .glass {
+  filter: invert(1) brightness(0.8);
+}
+
+.status {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font: 13px/1.6 ui-monospace, Menlo, Consolas, monospace;
+}
+
+.readout {
+  min-height: 21px;
+}
+
+.options {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.clock button {
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--ink-fg);
+  font: 13px ui-monospace, Menlo, Consolas, monospace;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.clock > button {
+  color: var(--ink-muted);
+}
+
+.clock button:hover {
+  background: var(--ink-hairline);
+}
+
+.clock .toggle {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  padding: 0;
+  background: transparent;
+}
+
+.toggle::before,
+.toggle::after {
+  content: "";
+  grid-area: 1 / 1;
+  border-radius: 20px;
+}
+
+.toggle::before {
+  width: 30px;
+  height: 16px;
+  background: var(--ink-muted);
+}
+
+.toggle::after {
+  width: 12px;
+  height: 12px;
+  background: var(--ink-bg);
+  transform: translateX(-7px);
+  transition: transform 150ms ease;
+}
+
+.toggle[aria-checked="true"]::before {
+  background: var(--ink-fg);
+}
+
+.toggle[aria-checked="true"]::after {
+  transform: translateX(7px);
+}
+
+.clock button:focus-visible {
+  outline: 2px solid var(--ink-fg);
+  outline-offset: 4px;
+}
