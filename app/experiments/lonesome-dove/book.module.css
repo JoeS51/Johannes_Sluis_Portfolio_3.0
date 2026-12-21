@@ -1,0 +1,96 @@
+.scene {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 52em;
+  margin: 0 auto;
+  font-size: min(2.35vw, 1.22svh, 10px);
+  perspective: 110em;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.scene:active { cursor: grabbing; }
+
+.book {
+  position: relative;
+  width: 28em;
+  height: 42em;
+  transform-style: preserve-3d;
+  transform: rotateX(-9deg) rotateY(26deg);
+  pointer-events: none;
+  color: #191914;
+  font-family: Georgia, "Times New Roman", serif;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.book > div {
+  position: absolute;
+  backface-visibility: hidden;
+}
+
+.front, .back {
+  inset: 0;
+  background: #f4f1d9;
+  background-size: 100% 100%;
+  box-shadow: inset 0 0 0 1px #403b2426, inset 0 0 1.5em #564f281a;
+  border-radius: 0.2em;
+}
+
+.front {
+  transform: translateZ(3.5em);
+  background-image: url("/images/lonesome-dove-9781439195260.jpg");
+}
+
+.front::after, .back::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #302e1e44, transparent 2%, #ffffff42 3%, #302e1e33 4%, transparent 6%);
+}
+
+.back {
+  transform: rotateY(180deg) translateZ(3.5em);
+  background-image: url("/images/lonesome-dove-9781439195260-back.jpg");
+}
+
+.back::after { transform: scaleX(-1); }
+
+.spine, .pages {
+  inset: 0 auto 0 10.5em;
+  width: 7em;
+}
+
+.spine {
+  transform: rotateY(-90deg) translateZ(14em);
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  writing-mode: vertical-rl;
+  background: linear-gradient(90deg, #a9a48c, #e0ddc4 22%, #f5f2dc 60%, #c9c4aa);
+  border-block: 1px solid #b4af98;
+}
+
+.spine span { font-size: 1.55em; }
+.spine span:first-child { font-size: 2em; letter-spacing: 0.1em; }
+.spine span:last-child { color: #a27b1d; }
+
+.pages {
+  transform: rotateY(90deg) translateZ(13.65em);
+  background: linear-gradient(90deg, #54311144, transparent, #54311144),
+    repeating-linear-gradient(90deg, #f6e4c1 0 1px, #cfb893 1px 2px, #eddab7 2px 4px);
+  border-inline: 0.25em solid #b4af98;
+}
+
+.top, .bottom {
+  inset: 17.5em 0 auto;
+  height: 7em;
+  background: repeating-linear-gradient(#ead4ae 0 1px, #cab48c 1px 2px, #e6cea5 2px 4px);
+  border-block: 0.25em solid #b4af98;
+  border-right: 0.35em solid #b4af98;
+}
+
+.top { transform: rotateX(90deg) translateZ(21em); }
+.bottom { transform: rotateX(-90deg) translateZ(21em); }
