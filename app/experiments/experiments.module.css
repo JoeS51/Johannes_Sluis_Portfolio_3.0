@@ -1,0 +1,116 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-bottom: 14px;
+  border-bottom: var(--ink-rule-weight) solid var(--ink-line);
+}
+
+.header h1 {
+  margin: 0;
+  font-size: clamp(26px, 6vw, 34px);
+  letter-spacing: -0.04em;
+}
+
+.random {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.die {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  transform-style: preserve-3d;
+  transform: perspective(140px) rotateX(-24deg) rotateY(-32deg);
+}
+
+.idle, .cube {
+  display: block;
+  position: relative;
+  width: 22px;
+  height: 22px;
+  transform-style: preserve-3d;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .idle {
+    animation: turn 18s linear infinite;
+  }
+}
+
+@keyframes turn {
+  to { transform: rotateY(360deg); }
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  color: #fff;
+  fill: currentColor;
+}
+
+.face:nth-child(1), .face:nth-child(6) { color: #eee; }
+.face:nth-child(3), .face:nth-child(4) { color: #ddd; }
+.face:nth-child(n+7) { color: #bbb; }
+.face:nth-child(2n+7) { color: #eee; }
+
+.face > :first-child {
+  stroke: #888;
+  stroke-width: 0.5;
+}
+
+.random:hover {
+  color: var(--ink-fg);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+.index {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0;
+}
+
+.entry {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  min-height: 44px;
+  padding: 10px 0;
+  text-decoration: none;
+  font-size: clamp(24px, 5vw, 34px);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.055em;
+  overflow-wrap: anywhere;
+}
+
+.number {
+  color: var(--ink-muted);
+  font: 14px ui-monospace, Menlo, Consolas, monospace;
+  opacity: 0.65;
+  letter-spacing: normal;
+}
+
+.entry:is(:hover, :focus-visible) span:last-child {
+  color: var(--ink-muted);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+}

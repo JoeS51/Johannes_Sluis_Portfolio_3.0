@@ -310,6 +310,20 @@ html[data-ink-theme="dark"]:has(.ink) body {
   letter-spacing: -0.045em;
 }
 
+.ink-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap-reverse;
+  gap: 8px;
+}
+
+.ink .ink-title-row a {
+  margin-left: auto;
+  color: var(--ink-muted);
+  font-size: 13px;
+  text-underline-offset: 3px;
+}
+
 .ink-title-ja {
   margin: 0 0 0.08em;
   font-size: clamp(32px, 8.4vw, 46px);

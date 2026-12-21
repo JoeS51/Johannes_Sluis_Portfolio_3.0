@@ -29,10 +29,13 @@ export function InkHeader({ ja, big, reading }: { ja: string; big: ReactNode; re
 }
 
 // Section pages: a small Japanese label over the English title, then the rule.
-export function InkTitle({ ja, title }: { ja: string; title: string }) {
+export function InkTitle({ ja, title, action }: { ja: string; title: string; action?: ReactNode }) {
   return (
     <header>
-      <p className="ink-title-ja" lang="ja">{ja}</p>
+      <div className="ink-title-row">
+        <p className="ink-title-ja" lang="ja">{ja}</p>
+        {action}
+      </div>
       <h1 className="ink-title">{title}</h1>
       <hr className="ink-rule" />
     </header>

@@ -65,7 +65,11 @@ function number(index: number, total: number) {
 export default function Page() {
   return (
     <div className="ink-sheet ink-projects">
-      <InkTitle ja="プロジェクト" title="Projects" />
+      <InkTitle
+        ja="プロジェクト"
+        title="Projects"
+        action={<Link href="/experiments">Experiments →</Link>}
+      />
       <ol className="ink-posts">
         {projects.map((project, index) => (
           <li key={project.name}>
