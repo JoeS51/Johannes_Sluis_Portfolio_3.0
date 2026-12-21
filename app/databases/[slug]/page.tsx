@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { BackArrow } from "../../experiments/back-arrow";
 import { notFound } from "next/navigation";
 import { databases } from "../databases";
+import { DSQLDiagram } from "../dsql";
 import { HorizonDBDiagram } from "../horizondb";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -33,9 +34,9 @@ export default async function Page({ params }: Props) {
   return (
     <div className="ink-sheet">
       <BackArrow href="/databases" />
-      {database.slug === "azure-horizondb"
-        ? <HorizonDBDiagram />
-        : <p className="ink-post-description">Data-flow diagrams coming soon.</p>}
+      {database.slug === "azure-horizondb" && <HorizonDBDiagram />}
+      {database.slug === "aws-dsql" && <DSQLDiagram />}
+      {database.slug === "aws-aurora" && <p className="ink-post-description">Data-flow diagrams coming soon.</p>}
     </div>
   );
 }

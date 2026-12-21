@@ -17,22 +17,22 @@ export function SandClock() {
   return (
     <section className={styles.clock} aria-label="Sand clock">
       <SandGlass run={run} onTick={setRemaining} />
-      <div className={styles.status}>
-        <div className={styles.readout}>
-          <span role="status">{finished && !showTime ? "Finished." : ""}</span>
-          {run && showTime && <span role="timer">{countdown}</span>}
-        </div>
-        <button
-          type="button"
-          className={styles.toggle}
-          role="switch"
-          aria-label="Show time remaining"
-          aria-checked={showTime}
-          onClick={() => setShowTime(value => !value)}
-        />
-      </div>
       {run ? (
-        <button type="button" onClick={() => setRun(null)}>{finished ? "Again" : "Reset"}</button>
+        <div className={styles.status}>
+          <button
+            type="button"
+            className={styles.toggle}
+            role="switch"
+            aria-label="Show time remaining"
+            aria-checked={showTime}
+            onClick={() => setShowTime(value => !value)}
+          />
+          <div className={styles.readout}>
+            <span role="status">{finished && !showTime ? "Finished" : ""}</span>
+            {showTime && <span role="timer">{countdown}</span>}
+          </div>
+          <button type="button" onClick={() => setRun(null)}>{finished ? "Again" : "Reset"}</button>
+        </div>
       ) : (
         <div className={styles.options} role="group" aria-label="Start a sand clock">
           {[25, 50, 90].map(minutes => (
@@ -44,7 +44,7 @@ export function SandClock() {
                 setRun({ startedAt: Date.now(), duration: minutes * 60_000 });
               }}
             >
-              {minutes} min
+              {minutes} <span>min</span>
             </button>
           ))}
         </div>

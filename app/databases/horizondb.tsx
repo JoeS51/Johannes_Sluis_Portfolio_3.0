@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { m, useInView, useReducedMotion } from "framer-motion";
 import { MotionProvider } from "../blog/diagrams/motion-provider";
-import styles from "./horizondb.module.css";
+import { Connection } from "./connection";
+import styles from "./diagram.module.css";
 
 const steps = [
   { duration: 1400, text: "The client sends an INSERT through the read-write endpoint." },
@@ -13,22 +14,6 @@ const steps = [
   { duration: 1800, text: "In the background, WAL fans out to page servers, reader nodes, and the Blob archive." },
   { duration: 2200, text: "Page servers rebuild shared data pages; readers update their cached data. Updated pages are also persisted to Blob storage." },
 ];
-
-function Connection({ active, reverse = false, label }: { active: boolean; reverse?: boolean; label: string }) {
-  return (
-    <div className={styles.connection} data-reverse={reverse} aria-hidden="true">
-      <span>{label}</span>
-      {active && (
-        <m.i
-          key={String(reverse)}
-          initial={{ top: reverse ? "100%" : "0%", opacity: 0 }}
-          animate={{ top: reverse ? "0%" : "100%", opacity: [0, 1, 1, 0] }}
-          transition={{ duration: 1.2, ease: "linear", times: [0, .15, .85, 1] }}
-        />
-      )}
-    </div>
-  );
-}
 
 function Diagram() {
   const ref = useRef<HTMLElement>(null);

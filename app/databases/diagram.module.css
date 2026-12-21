@@ -37,6 +37,20 @@
   align-items: center;
 }
 
+.compact .node {
+  width: min(100%, 230px);
+  min-height: 68px;
+  gap: 3px;
+}
+
+.compact .connection {
+  height: 34px;
+}
+
+.compact .connection > span {
+  top: 9px;
+}
+
 .node {
   display: flex;
   flex-direction: column;

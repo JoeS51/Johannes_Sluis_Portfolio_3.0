@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import type { Run } from "./sand-clock";
-import { createSand } from "./sand";
+import { createSand, halfWidth, pitch } from "./sand";
 import styles from "./sand-clock.module.css";
 
 export function SandGlass({ run, onTick }: { run: Run | null; onTick: (seconds: number) => void }) {
@@ -11,7 +11,10 @@ export function SandGlass({ run, onTick }: { run: Run | null; onTick: (seconds: 
   useEffect(() => {
     const ctx = canvas.current?.getContext("2d");
     if (!ctx) return;
-    const glass = new Path2D("M0 -120 H164 L84 0 L164 120 H0 L80 0 Z");
+    const glass = new Path2D();
+    for (let y = -120; y <= 120; y += 0.25) glass.lineTo(82 + halfWidth(Math.abs(y)), y);
+    for (let y = 120; y >= -120; y -= 0.25) glass.lineTo(82 - halfWidth(Math.abs(y)), y);
+    glass.closePath();
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const seconds = run ? run.duration / 1000 : 90 * 60;
     // Cache resting grains at full resolution. Only moving grains need repainting.
@@ -20,21 +23,36 @@ export function SandGlass({ run, onTick }: { run: Run | null; onTick: (seconds: 
     layer.height = ctx.canvas.height;
     const rest = layer.getContext("2d");
     if (!rest) return;
-    rest.setTransform(3, 0, 0, 3, 38 * 3, 150 * 3);
+    const scale = ctx.canvas.width / 240;
+    rest.setTransform(scale, 0, 0, scale, 38 * scale, 150 * scale);
+    // Keep the entire outline outside the collision surface, including at
+    // the rounded corners. Leave room for grain edges beyond their cells.
+    const outline = document.createElement("canvas");
+    outline.width = layer.width;
+    outline.height = layer.height;
+    const border = outline.getContext("2d");
+    if (!border) return;
+    border.setTransform(rest.getTransform());
+    border.lineJoin = "round";
+    border.lineWidth = 3.2;
+    border.stroke(glass);
+    border.globalCompositeOperation = "destination-out";
+    border.fill(glass);
+    border.lineWidth = 1.2;
+    border.stroke(glass);
     const sand = createSand(seconds, (x, y, radius) => {
+      rest.globalAlpha = 0.72 + Math.random() * 0.28;
       rest.beginPath();
       rest.arc(x, y, radius, 0, Math.PI * 2);
       rest.fill();
     }, (x, y) => {
-      rest.clearRect(x - 1 / 3, -120, 2 / 3, 120 + y + 1 / 3);
+      rest.clearRect(x - pitch / 2, -120, pitch, 120 + y + pitch / 2);
     });
     let frame = 0;
     let timer = 0;
     let lastTick = seconds;
 
-    ctx.setTransform(3, 0, 0, 3, 38 * 3, 150 * 3);
-    ctx.lineJoin = "round";
-    ctx.lineWidth = 1.2;
+    ctx.setTransform(scale, 0, 0, scale, 38 * scale, 150 * scale);
 
     function draw() {
       if (!ctx) return;
@@ -43,17 +61,13 @@ export function SandGlass({ run, onTick }: { run: Run | null; onTick: (seconds: 
       const elapsed = run ? Math.max(0, (Date.now() - run.startedAt) / 1000) : 0;
       if (run) sand.advance(elapsed, motion.matches);
       ctx.clearRect(-38, -150, 240, 300);
-      ctx.save();
-      ctx.clip(glass);
+      ctx.drawImage(outline, -38, -150, 240, 300);
       ctx.drawImage(layer, -38, -150, 240, 300);
-      if (elapsed >= seconds) ctx.clearRect(0, -120, 164, 120);
       for (const g of sand.moving) {
         ctx.beginPath();
-        ctx.arc(g.x, g.y, sand.radius, 0, Math.PI * 2);
+        ctx.arc(g.x, g.y, sand.radius * 1.5, 0, Math.PI * 2);
         ctx.fill();
       }
-      ctx.restore();
-      ctx.stroke(glass);
 
       if (!run) return;
       const remaining = Math.max(0, seconds - Math.floor(elapsed));
@@ -77,5 +91,5 @@ export function SandGlass({ run, onTick }: { run: Run | null; onTick: (seconds: 
     };
   }, [run, onTick]);
 
-  return <canvas ref={canvas} className={styles.glass} width={720} height={900} role="img" aria-label="Hourglass" />;
+  return <canvas ref={canvas} className={styles.glass} width={960} height={1200} role="img" aria-label="Hourglass" />;
 }

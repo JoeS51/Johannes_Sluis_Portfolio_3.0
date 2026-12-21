@@ -6,10 +6,10 @@ import { databases } from "./databases";
 const description = "A playground for database architecture and data-flow diagrams.";
 
 export const metadata: Metadata = {
-  title: "Databases",
+  title: "Database diagrams",
   description,
   alternates: { canonical: "/databases" },
-  openGraph: { title: "Databases", description, url: "/databases" },
+  openGraph: { title: "Database diagrams", description, url: "/databases" },
 };
 
 export default function Page() {

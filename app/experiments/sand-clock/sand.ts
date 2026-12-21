@@ -1,12 +1,31 @@
-// One packing cell is two pixels on the 3x canvas. The neck is at (82, 0).
-const pitch = 2 / 3;
-const middle = 123;
+// Keep the same volume of sand as grain size changes.
+export const pitch = 1;
+const middle = 82 / pitch;
 const depth = 120;
-const radius = 0.44;
+const radius = pitch * 0.66;
 const columns = 2 * middle + 1;
-const wall = (i: number) => Math.max(0, Math.ceil(1.5 * (Math.abs(i - middle) - 3)));
 const xAt = (i: number) => i * pitch;
 const column = (x: number) => Math.round(x / pitch);
+
+// The outline and grain collisions follow the same curved glass profile.
+const shoulder = 110;
+const corner = depth - shoulder;
+export function halfWidth(y: number) {
+  if (y > shoulder) return 68 + Math.sqrt(Math.max(0, corner ** 2 - (y - shoulder) ** 2));
+  const t = y / shoulder;
+  return 2 + 76 * t * t * (3 - 2 * t);
+}
+
+const walls = Array.from({ length: columns }, (_, i) => {
+  const x = Math.abs(xAt(i) - 82);
+  let row = 0;
+  while (row * pitch < shoulder && halfWidth(row * pitch) < x) row++;
+  return row;
+});
+const floors = Array.from({ length: columns }, (_, i) => {
+  const overhang = Math.max(0, Math.abs(xAt(i) - 82) - 68);
+  return shoulder + Math.sqrt(Math.max(0, corner ** 2 - overhang ** 2));
+});
 
 type Grain = { x: number; y: number; vx: number; vy: number; rolling: boolean };
 type Paint = (x: number, y: number, radius: number) => void;
@@ -16,8 +35,8 @@ function fillRows(count: number) {
   const rows = new Uint16Array(columns);
   const heights = Array.from({ length: columns }, (_, i) => {
     const x = xAt(i);
-    return wall(i) * pitch - 0.06 * Math.abs(x - 82) - 1.3 * Math.sin(x / 7)
-      - 0.75 * Math.sin(x / 2.4) - 0.7 * Math.sin(i * 47);
+    return walls[i] * pitch - 0.075 * Math.abs(x - 82) - 0.8 * Math.sin(x / 7)
+      - 0.35 * Math.sin(x / 2.4) - 0.7 * Math.sin(i * 47);
   });
   for (let n = 0; n < count; n++) {
     let lowest = 0;
@@ -36,12 +55,12 @@ export function createSand(seconds: number, paint: Paint, uncover: (x: number, y
   // Slightly different friction at each contact breaks up uniform slopes.
   const rollDistance = () => Math.random() < 0.65 ? 3 : 2;
   const reach = Array.from({ length: columns }, rollDistance);
-  const count = Math.round(seconds * 2.7);
+  const count = Math.round(seconds * 1.2 / (pitch * pitch));
   const rows = fillRows(count);
   const funnel = Array.from({ length: columns }, (_, i) => {
     const x = xAt(i);
     return Array.from({ length: rows[i] }, (_, row) => {
-      const y = -(wall(i) + row + 0.5) * pitch;
+      const y = -(walls[i] + row + 0.5) * pitch;
       paint(x, y, radius);
       return { x, y, vx: 0, vy: 0, rolling: false };
     });
@@ -57,7 +76,7 @@ export function createSand(seconds: number, paint: Paint, uncover: (x: number, y
     let highest = -Infinity;
     for (let i = 0; i < columns; i++) {
       if (!funnel[i].length) continue;
-      const pressure = wall(i) + funnel[i].length - 0.38 * Math.abs(i - middle) + Math.random() * 4;
+      const pressure = walls[i] + funnel[i].length - 0.38 * Math.abs(i - middle) + Math.random() * 4;
       if (pressure > highest) {
         feed = i;
         highest = pressure;
@@ -85,8 +104,8 @@ export function createSand(seconds: number, paint: Paint, uncover: (x: number, y
     return grain;
   }
 
-  const room = (i: number) => i >= 0 && i < columns && base[i].length + wall(i) < depth / pitch;
-  const floor = (i: number) => depth - base[i].length * pitch;
+  const floor = (i: number) => floors[i] - base[i].length * pitch;
+  const room = (i: number) => i >= 0 && i < columns && floor(i) >= (walls[i] + 1) * pitch;
 
   function land(g: Grain, i: number) {
     g.x = xAt(i) + (Math.random() - 0.5) * 0.16;
@@ -101,10 +120,10 @@ export function createSand(seconds: number, paint: Paint, uncover: (x: number, y
     let j = i;
     for (let n = 0; n < reach[i]; n++) {
       const next = j + direction;
-      if (!room(next) || base[next].length > base[j].length) break;
+      if (!room(next) || floor(next) < floor(j)) break;
       j = next;
     }
-    return base[i].length - base[j].length;
+    return Math.round((floor(j) - floor(i)) / pitch);
   }
 
   function downhill(i: number, velocity: number) {
@@ -119,10 +138,10 @@ export function createSand(seconds: number, paint: Paint, uncover: (x: number, y
   function move(dt: number) {
     for (let n = moving.length - 1; n >= 0; n--) {
       const g = moving[n];
-      g.vy += 610 * dt;
+      g.vy += 190 * dt;
       g.y += g.vy * dt;
       g.x += g.vx * dt;
-      const limit = 2 + g.y / 1.5 - radius;
+      const limit = halfWidth(g.y) - radius;
       if (Math.abs(g.x - 82) > limit) {
         g.x = 82 + Math.sign(g.x - 82) * limit;
         g.vx *= -0.25;
@@ -162,7 +181,7 @@ export function createSand(seconds: number, paint: Paint, uncover: (x: number, y
 
   function advance(elapsed: number, reduced: boolean) {
     // Allow the last grains to land, then flush any still rolling at zero.
-    const due = (t: number) => t >= seconds ? count : Math.min(count, 1 + Math.floor((count - 1) * t / (seconds - 1)));
+    const due = (t: number) => t >= seconds ? count : Math.min(count, 1 + Math.floor((count - 1) * t / (seconds - 1.5)));
     if (reduced || elapsed - time > 0.25 || elapsed >= seconds) {
       // Hidden tabs and reduced motion still transfer the same individual grains.
       for (const g of moving) skipFall(g);

@@ -5,7 +5,7 @@
 
 .glass {
   display: block;
-  width: min(100%, 400px);
+  width: min(100%, 400px, max(270px, calc(80svh - 230px)));
   height: auto;
   margin: 0 auto;
 }
@@ -14,48 +14,65 @@
   filter: invert(1) brightness(0.8);
 }
 
-.status {
-  display: flex;
-  flex-direction: column;
+.status, .options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
   align-items: center;
-  justify-content: center;
-  font: 13px/1.6 ui-monospace, Menlo, Consolas, monospace;
+  width: min(100%, 284px);
+  margin: 6px auto 0;
 }
 
 .readout {
-  min-height: 21px;
+  font-size: 20px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
 }
 
 .options {
-  display: flex;
-  justify-content: center;
-  gap: 8px;
+  border: 1px solid var(--ink-hairline);
+  border-radius: 32px;
+  padding: 3px;
 }
 
 .clock button {
   min-height: 44px;
-  padding: 10px 12px;
+  padding: 0 6px;
   border: 0;
-  border-radius: 6px;
+  border-radius: 24px;
   background: none;
-  color: var(--ink-fg);
-  font: 13px ui-monospace, Menlo, Consolas, monospace;
+  color: inherit;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 500;
   cursor: pointer;
-  transition: background-color 150ms ease;
+  transition: background-color 150ms ease, color 150ms ease;
 }
 
-.clock > button {
+.options span {
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+.options button:is(:hover, :focus-visible) {
+  background: var(--ink-fg);
+  color: var(--ink-bg);
+}
+
+.status button:last-child {
+  font-size: 14px;
   color: var(--ink-muted);
 }
 
-.clock button:hover {
-  background: var(--ink-hairline);
+.status button:last-child:hover {
+  color: var(--ink-fg);
 }
 
 .clock .toggle {
   display: grid;
   place-items: center;
   width: 48px;
+  justify-self: center;
   padding: 0;
   background: transparent;
 }

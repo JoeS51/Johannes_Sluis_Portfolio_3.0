@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 const experiments = [
-  { title: "Databases", href: "/databases" },
+  { title: "Database diagrams", href: "/databases" },
   { title: "Sand clock", href: "/experiments/sand-clock" },
   { title: "My top 5 databases", href: "/experiments/my-top-5-databases" },
   { title: "My favorite book of all time", href: "/experiments/lonesome-dove" },
