@@ -1,0 +1,7 @@
+.animation {
+  display: block;
+  width: min(100%, 52svh);
+  margin: 0 auto;
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}

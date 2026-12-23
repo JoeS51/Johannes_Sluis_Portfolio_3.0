@@ -15,6 +15,7 @@ const experiments = [
   { title: "Sand clock", href: "/experiments/sand-clock" },
   { title: "My top 5 databases", href: "/experiments/my-top-5-databases" },
   { title: "My favorite book of all time", href: "/experiments/lonesome-dove" },
+  { title: "Inside a Grand Seiko", href: "/experiments/grand-seiko" },
 ];
 
 export default function Page() {
