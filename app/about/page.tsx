@@ -56,8 +56,8 @@ export default function Page() {
     <div className="ink-sheet">
       <InkTitle ja="アバウト" title="About" />
       <p className="ink-prose">
-        Hey! I&apos;m Joe, a software engineer interested in systems programming.
-        I&apos;m on the <a href={links.horizondb} target="_blank" rel="noopener noreferrer">Azure HorizonDB</a> engine team, building a distributed database full time. I also occasionally write articles and make <Link href="/projects">funny projects</Link>.
+        Hey! I&apos;m Joe, a software engineer
+        on the <a href={links.horizondb} target="_blank" rel="noopener noreferrer">Azure HorizonDB</a> engine team, building a distributed database full time. I also occasionally write articles and make <Link href="/projects">funny projects</Link>.
         Reach out for anything. Cheers!
       </p>
       <InkSpecs specs={specs} />
