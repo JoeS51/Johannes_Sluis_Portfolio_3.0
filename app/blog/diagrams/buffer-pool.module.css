@@ -1,0 +1,75 @@
+.figure {
+  margin: 2rem 0;
+  padding: 24px 0;
+  border-block: 1px solid var(--ink-hairline);
+}
+
+.figure svg {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  margin: 0 auto;
+  overflow: visible;
+}
+
+.box {
+  fill: var(--ink-bg);
+  stroke: var(--ink-fg);
+  stroke-width: 1;
+}
+
+.outer {
+  fill: none;
+  stroke: var(--ink-fg);
+  stroke-width: 1;
+}
+
+.page {
+  fill: none;
+  stroke: var(--ink-fg);
+  stroke-width: 1;
+}
+
+.page[data-cached="true"] {
+  fill: var(--ink-fg);
+}
+
+.wire {
+  fill: none;
+  stroke: var(--ink-fg);
+  stroke-width: 1;
+}
+
+.miss {
+  fill: none;
+  stroke: var(--ink-muted);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+
+.head {
+  fill: var(--ink-fg);
+}
+
+.missHead {
+  fill: var(--ink-muted);
+}
+
+.label {
+  fill: var(--ink-fg);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.note {
+  fill: var(--ink-muted);
+  font: 10px ui-monospace, Menlo, Consolas, monospace;
+  letter-spacing: .04em;
+}
+
+.eyebrow {
+  fill: var(--ink-fg);
+  font: 10px ui-monospace, Menlo, Consolas, monospace;
+  letter-spacing: .08em;
+}

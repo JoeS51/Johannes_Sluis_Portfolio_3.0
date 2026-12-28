@@ -7,6 +7,7 @@ import remarkGfm from "remark-gfm";
 import { AuroraArchitectureAnimation } from "./diagrams/aurora-architecture";
 import { AuroraDsqlAnimation } from "./diagrams/aurora-dsql";
 import { AuroraLimitlessAnimation } from "./diagrams/aurora-limitless";
+import { BufferPoolDiagram } from "./diagrams/buffer-pool";
 import { MotionProvider } from "./diagrams/motion-provider";
 import { MvccTransactionAnimation } from "./diagrams/mvcc-transaction";
 import { ReplicationAnimation } from "./diagrams/replication";
@@ -30,6 +31,7 @@ const diagrams: Record<string, ComponentType> = {
   "[[MVCC_TRANSACTION_ANIMATION]]": MvccTransactionAnimation,
   "[[REPLICATION_ANIMATION]]": ReplicationAnimation,
   "[[SYNCHRONOUS_COMMIT_ANIMATION]]": SynchronousCommitAnimation,
+  "[[BUFFER_POOL_DIAGRAM]]": BufferPoolDiagram,
 };
 
 const components: Components = {
@@ -93,7 +95,7 @@ const components: Components = {
   hr: () => <hr className="blog-divider" />,
 };
 
-const markerPattern = /(\[\[(?:AURORA_ARCHITECTURE|AURORA_DSQL|AURORA_LIMITLESS|MVCC_TRANSACTION|REPLICATION|SYNCHRONOUS_COMMIT)_ANIMATION\]\])/g;
+const markerPattern = /(\[\[(?:(?:AURORA_ARCHITECTURE|AURORA_DSQL|AURORA_LIMITLESS|MVCC_TRANSACTION|REPLICATION|SYNCHRONOUS_COMMIT)_ANIMATION|BUFFER_POOL_DIAGRAM)\]\])/g;
 
 export function MarkdownContent({ content }: { content: string }) {
   return content.split(markerPattern).map((part, index) => {
