@@ -51,7 +51,9 @@ export function TableOfContents() {
                 window.history.replaceState(null, "", `#${heading.id}`);
               }}
             >
-              {heading.text}
+              <span className="blog-toc-link-text" data-text={heading.text}>
+                <span>{heading.text}</span>
+              </span>
             </a>
           </li>
         ))}
